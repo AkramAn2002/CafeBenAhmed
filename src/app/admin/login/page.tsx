@@ -13,6 +13,9 @@ export default function LoginPage() {
         <Suspense>
           <LoginForm />
         </Suspense>
+        <p className="mt-5 text-center text-sm text-muted">
+          Première utilisation ? <a href="/admin/setup" className="font-semibold text-accent underline">Créer le compte gérant</a>
+        </p>
       </div>
     </main>
   );

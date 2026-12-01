@@ -7,7 +7,7 @@ import { jwtVerify } from "jose";
  */
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (pathname.startsWith("/admin/login")) return NextResponse.next();
+  if (pathname.startsWith("/admin/login") || pathname.startsWith("/admin/setup")) return NextResponse.next();
   const token = request.cookies.get("rp_session")?.value;
   const secret = process.env.AUTH_SECRET;
   if (token && secret) {
