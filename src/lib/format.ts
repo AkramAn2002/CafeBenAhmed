@@ -10,7 +10,13 @@ export function money(amount: number, currency = "DH"): string {
 }
 
 export function siteUrl(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+  // Ordre : variable SITE_URL / NEXT_PUBLIC_SITE_URL, puis l'adresse fournie automatiquement par Vercel, puis le local.
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const url =
+    process.env.SITE_URL ||
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (vercel ? `https://${vercel}` : "http://localhost:3000");
+  return url.replace(/\/$/, "");
 }
 
 export function tableMenuUrl(table: number): string {
