@@ -1,5 +1,5 @@
 import { Schema, model, models, type InferSchemaType, type Model } from "mongoose";
-import { LocalizedSchema } from "./shared";
+import { LocalizedSchema, OptionalLocalizedSchema } from "./shared";
 
 const VariantSchema = new Schema(
   { label: { type: String, required: true, trim: true }, price: { type: Number, required: true, min: 0 } },
@@ -9,7 +9,7 @@ const VariantSchema = new Schema(
 const ProductSchema = new Schema(
   {
     name: { type: LocalizedSchema, required: true },
-    description: { type: LocalizedSchema, default: () => ({ fr: "", ar: "" }) },
+    description: { type: OptionalLocalizedSchema, default: () => ({ fr: "", ar: "" }) },
     category: { type: Schema.Types.ObjectId, ref: "Category", required: true, index: true },
     image: { type: String, default: "" },
     /** Formats et prix : « 6 parts », « 1 kg », « Verre »… Au moins un. */

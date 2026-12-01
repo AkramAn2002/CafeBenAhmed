@@ -32,7 +32,7 @@ export const tableSchema = z.object({
 
 export const settingsSchema = z.object({
   name: z.string().trim().min(1).max(80),
-  tagline: localized.partial({ fr: true }).default({ fr: "", ar: "" }),
+  tagline: localizedLong.default({ fr: "", ar: "" }),
   businessType: z.enum(["cafe", "traiteur", "restaurant"]),
   whatsapp: z.string().trim().regex(/^[0-9]{0,15}$/, "Numéro au format international sans + ni espaces (ex. 2126XXXXXXXX)").default(""),
   phone: z.string().trim().max(30).default(""),

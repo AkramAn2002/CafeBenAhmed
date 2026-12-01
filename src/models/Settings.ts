@@ -1,10 +1,10 @@
 import { Schema, model, models, type InferSchemaType, type Model } from "mongoose";
-import { LocalizedSchema } from "./shared";
+import { OptionalLocalizedSchema } from "./shared";
 
 const SettingsSchema = new Schema(
   {
     name: { type: String, required: true, default: "Mon commerce" },
-    tagline: { type: LocalizedSchema, default: () => ({ fr: "", ar: "" }) },
+    tagline: { type: OptionalLocalizedSchema, default: () => ({ fr: "", ar: "" }) },
     businessType: { type: String, enum: ["cafe", "traiteur", "restaurant"], default: "cafe" },
     whatsapp: { type: String, default: "" },
     phone: { type: String, default: "" },
