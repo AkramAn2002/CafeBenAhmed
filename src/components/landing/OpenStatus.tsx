@@ -11,7 +11,7 @@ const subscribe = (cb: () => void) => {
 export function OpenStatus({ open, close, timeZone, className = "" }: { open: number; close: number; timeZone: string; className?: string }) {
   const hour = useSyncExternalStore(
     subscribe,
-    () => Number(new Intl.DateTimeFormat("fr-FR", { hour: "numeric", hour12: false, timeZone }).format(new Date())) % 24,
+    () => Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone }).formatToParts(new Date()).find((p) => p.type === "hour")?.value ?? 0) % 24,
     () => null,
   );
   if (hour === null) return <span className={className}>&nbsp;</span>;
