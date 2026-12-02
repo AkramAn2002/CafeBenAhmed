@@ -140,7 +140,7 @@ async function Landing() {
                   Toute la carte <ArrowRight size={18} aria-hidden />
                 </Link>
               </div>
-              <div className="grid gap-5 [grid-template-columns:repeat(auto-fill,minmax(230px,1fr))]">
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {featured.slice(0, 8).map((p) => (
                   <TiltCard key={p._id} className="overflow-hidden rounded-3xl border border-line bg-bg">
                     <ProductImage src={p.image} alt={p.name.fr} className="aspect-[4/3] w-full" />
