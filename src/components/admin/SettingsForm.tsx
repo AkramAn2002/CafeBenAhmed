@@ -45,6 +45,11 @@ export function SettingsForm({ initial }: { initial: SettingsDTO }) {
         <Card className="flex flex-col gap-3">
           <h2 className="font-display text-xl font-bold">Identité</h2>
           {text("name", "Nom de l'établissement", { required: true })}
+          {text("logo", "Logo (lien https://… ou /brand/logo-horizontal.svg)", { placeholder: "/brand/logo-horizontal.svg" })}
+          {s.logo && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={s.logo} alt="Aperçu du logo" className="h-14 w-auto self-start rounded-lg border border-line bg-bg p-2" />
+          )}
           <label className="flex flex-col gap-1 text-sm font-semibold">Type
             <select className={`${inputCls} font-normal`} value={s.businessType} onChange={(e) => set({ businessType: e.target.value as SettingsDTO["businessType"] })}>
               <option value="cafe">Café</option>

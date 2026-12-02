@@ -2,18 +2,24 @@ import { Category, Product, Settings, Table } from "@/models";
 
 const IMG = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=800`;
 
-/** Menu de démonstration (Café Ben Ahmed). Ne fait rien si des catégories existent déjà. */
+/** Menu de démonstration (Délices Makroum, Ben Ahmed). Ne fait rien si des catégories existent déjà. */
 export async function loadDemoData(): Promise<boolean> {
   if ((await Category.countDocuments()) > 0) return false;
 
   await Settings.findOneAndUpdate(
     {},
     {
-      name: "Café Ben Ahmed",
-      tagline: { fr: "Le café du centre, servi avec le sourire.", ar: "قهوة المدينة، تقدم بابتسامة" },
+      name: "Délices Makroum",
+      logo: "/brand/logo-horizontal.svg",
+      tagline: { fr: "Café & salon de thé, ouvert 7j/7 au cœur d’Al Islah.", ar: "مقهى وصالون شاي، مفتوح طيلة أيام الأسبوع" },
       businessType: "cafe",
+      address: "Al Islah",
       city: "Ben Ahmed",
-      openingHours: "Tous les jours · 7h – 23h",
+      phone: "06 67 28 75 07",
+      whatsapp: "212667287507",
+      instagram: "delices_makroum",
+      openingHours: "7j/7 · 07h – 00h",
+      theme: { primary: "#4A443A", accent: "#437C79", background: "#FAF5EC", foreground: "#2F2B25" },
       currency: "DH",
       deliveryFee: 15,
       freeDeliveryFrom: 200,

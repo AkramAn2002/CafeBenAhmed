@@ -2,14 +2,14 @@
 
 /* Valeurs par défaut : remplacées par les couleurs enregistrées dans Paramètres (<ThemeStyle />). */
 :root {
-  --brand: #3b2418;
-  --accent: #a8334a;
-  --bg: #fbf7f2;
-  --fg: #2b1a12;
+  --brand: #4a443a;
+  --accent: #437c79;
+  --bg: #faf5ec;
+  --fg: #2f2b25;
   --muted: color-mix(in oklab, var(--fg) 62%, var(--bg));
   --line: color-mix(in oklab, var(--fg) 12%, var(--bg));
   --card: color-mix(in oklab, white 70%, var(--bg));
-  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-display: var(--font-lora), "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
   --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-arabic: "Tajawal", "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif;
 }

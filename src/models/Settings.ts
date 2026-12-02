@@ -5,6 +5,7 @@ const SettingsSchema = new Schema(
   {
     name: { type: String, required: true, default: "Mon commerce" },
     tagline: { type: OptionalLocalizedSchema, default: () => ({ fr: "", ar: "" }) },
+    logo: { type: String, default: "" },
     businessType: { type: String, enum: ["cafe", "traiteur", "restaurant"], default: "cafe" },
     whatsapp: { type: String, default: "" },
     phone: { type: String, default: "" },
@@ -17,10 +18,10 @@ const SettingsSchema = new Schema(
     freeDeliveryFrom: { type: Number, default: 0, min: 0 },
     minOrderNoticeHours: { type: Number, default: 0, min: 0 },
     theme: {
-      primary: { type: String, default: "#3B2418" },
-      accent: { type: String, default: "#A8334A" },
-      background: { type: String, default: "#FBF7F2" },
-      foreground: { type: String, default: "#2B1A12" },
+      primary: { type: String, default: "#4A443A" },
+      accent: { type: String, default: "#437C79" },
+      background: { type: String, default: "#FAF5EC" },
+      foreground: { type: String, default: "#2F2B25" },
     },
     features: {
       tableService: { type: Boolean, default: true },

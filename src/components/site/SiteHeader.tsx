@@ -6,8 +6,13 @@ export function SiteHeader({ settings }: { settings: SettingsDTO }) {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-[color-mix(in_oklab,var(--bg)_88%,transparent)] backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
-        <Link href="/" className="font-display text-2xl font-bold tracking-tight text-fg">
-          {settings.name}
+        <Link href="/" className="flex items-center font-display text-2xl font-bold tracking-tight text-fg" aria-label={settings.name}>
+          {settings.logo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={settings.logo} alt={settings.name} className="h-11 w-auto" />
+          ) : (
+            settings.name
+          )}
         </Link>
         <nav className="flex items-center gap-2 sm:gap-5 text-sm font-medium" aria-label="Navigation principale">
           <a href="#incontournables" className="hidden sm:inline hover:text-accent">Incontournables</a>

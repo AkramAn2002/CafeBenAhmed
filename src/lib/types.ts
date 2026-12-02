@@ -17,6 +17,7 @@ export type Features = {
 export type SettingsDTO = {
   _id: string;
   name: string;
+  logo: string;
   tagline: Localized;
   businessType: BusinessType;
   whatsapp: string;

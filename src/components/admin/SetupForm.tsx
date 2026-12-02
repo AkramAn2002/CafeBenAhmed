@@ -42,7 +42,7 @@ export function SetupForm() {
       <label className="flex flex-col gap-1 text-sm font-semibold">Confirmer le mot de passe<input name="confirm" type="password" autoComplete="new-password" minLength={8} required className={field} /></label>
       <label className="mt-1 flex items-center gap-2 text-sm font-medium">
         <input name="demo" type="checkbox" defaultChecked className="h-5 w-5 accent-[var(--accent)]" />
-        Charger le menu de démonstration (Café Ben Ahmed)
+        Charger le menu de démonstration (Délices Makroum)
       </label>
       <button disabled={busy} className="mt-2 h-12 rounded-xl bg-brand font-semibold text-white disabled:opacity-60">
         {busy ? "Création…" : "Créer le compte et commencer"}
