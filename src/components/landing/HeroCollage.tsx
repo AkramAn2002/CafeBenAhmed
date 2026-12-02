@@ -45,8 +45,8 @@ export function HeroCollage({ main, a, b, c, badge }: { main: Photo; a: Photo; b
               <path id="ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
             </defs>
             <circle cx="100" cy="100" r="99" fill="var(--accent)" />
-            <text fill="var(--bg)" fontSize="17" fontWeight="600" letterSpacing="5">
-              <textPath href="#ring">FAIT MAISON · BEN AHMED · DEPUIS TOUJOURS ·</textPath>
+            <text fill="var(--bg)" fontSize="15" fontWeight="600" letterSpacing="2">
+              <textPath href="#ring" textLength="484" lengthAdjust="spacing">FAIT MAISON · BEN AHMED · FAIT MAISON · BEN AHMED ·</textPath>
             </text>
           </svg>
           {/* eslint-disable-next-line @next/next/no-img-element */}

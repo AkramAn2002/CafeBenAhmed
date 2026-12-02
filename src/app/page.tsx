@@ -117,7 +117,7 @@ async function Landing() {
             {L.creations.map((c) => (
               <figure key={c.title} className={`group relative overflow-hidden rounded-[1.75rem] bg-card ${c.span}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={c.src} alt={c.title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                <img src={c.src} alt={c.title} loading="lazy" style={{ objectPosition: c.pos }} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                 <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-6 pt-20 text-white">
                   <span className="font-display text-2xl">{c.title}</span>
                   <span className="mt-1 block max-w-xs text-sm text-white/80">{c.text}</span>
