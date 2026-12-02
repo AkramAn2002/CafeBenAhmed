@@ -7,6 +7,11 @@ import type { SettingsDTO } from "@/lib/types";
 import { Check } from "./ProductsManager";
 import { btnPrimary, Card, inputCls, PageTitle } from "./ui";
 
+const PALETTES: { name: string; theme: SettingsDTO["theme"] }[] = [
+  { name: "Délices Makroum", theme: { primary: "#4A443A", accent: "#437C79", background: "#FAF5EC", foreground: "#2F2B25" } },
+  { name: "Café terracotta", theme: { primary: "#3B2418", accent: "#C9562F", background: "#FBF6EF", foreground: "#2A1F19" } },
+];
+
 export function SettingsForm({ initial }: { initial: SettingsDTO }) {
   const router = useRouter();
   const [s, setS] = useState(initial);
@@ -77,14 +82,51 @@ export function SettingsForm({ initial }: { initial: SettingsDTO }) {
           {text("minOrderNoticeHours", "Délai minimum de commande (heures)", { type: "number", min: 0 })}
         </Card>
         <Card className="flex flex-col gap-4">
-          <h2 className="font-display text-xl font-bold">Couleurs</h2>
-          <div className="grid grid-cols-2 gap-3">
-            {([["primary", "Principale"], ["accent", "Accent"], ["background", "Fond"], ["foreground", "Texte"]] as const).map(([k, label]) => (
-              <label key={k} className="flex items-center gap-3 text-sm font-semibold">
-                <input type="color" className="h-11 w-14 cursor-pointer rounded-lg border border-line" value={s.theme[k]} onChange={(e) => set({ theme: { ...s.theme, [k]: e.target.value } })} />
-                {label}
-              </label>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-display text-xl font-bold">Couleurs</h2>
+            <div className="flex flex-wrap gap-2">
+              {PALETTES.map((p) => (
+                <button key={p.name} type="button" onClick={() => set({ theme: p.theme })} className="flex items-center gap-2 rounded-full border border-line bg-bg px-3 py-1.5 text-xs font-semibold hover:border-accent">
+                  <span className="flex">
+                    {Object.values(p.theme).map((c) => (
+                      <span key={c} className="-ms-1 h-4 w-4 rounded-full border border-white first:ms-0" style={{ background: c }} />
+                    ))}
+                  </span>
+                  {p.name}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {([["primary", "Principale"], ["accent", "Accent (boutons)"], ["background", "Fond"], ["foreground", "Texte"]] as const).map(([k, label]) => (
+              <div key={k} className="flex items-center gap-3 text-sm font-semibold">
+                <input type="color" aria-label={label} className="h-11 w-14 shrink-0 cursor-pointer rounded-lg border border-line" value={s.theme[k]} onChange={(e) => set({ theme: { ...s.theme, [k]: e.target.value } })} />
+                <label className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  {label}
+                  <input
+                    className="h-9 w-full rounded-lg border border-line bg-bg px-2 font-mono text-sm font-normal uppercase"
+                    defaultValue={s.theme[k]}
+                    key={s.theme[k]}
+                    maxLength={7}
+                    placeholder="#4A443A"
+                    onBlur={(e) => {
+                      const v = e.target.value.trim();
+                      const hex = v.startsWith("#") ? v : `#${v}`;
+                      if (/^#[0-9a-fA-F]{6}$/.test(hex)) set({ theme: { ...s.theme, [k]: hex.toUpperCase() } });
+                      else e.target.value = s.theme[k];
+                    }}
+                  />
+                </label>
+              </div>
             ))}
+          </div>
+          {/* Aperçu immédiat avant enregistrement */}
+          <div className="overflow-hidden rounded-xl border border-line" style={{ background: s.theme.background, color: s.theme.foreground }}>
+            <div className="px-4 py-2 text-sm font-semibold text-white" style={{ background: s.theme.primary }}>{s.name || "Aperçu"}</div>
+            <div className="flex items-center justify-between gap-3 p-4">
+              <span className="text-sm">Texte du menu · 18 DH</span>
+              <span className="rounded-lg px-3 py-1.5 text-sm font-semibold text-white" style={{ background: s.theme.accent }}>Commander</span>
+            </div>
           </div>
           <h2 className="mt-2 font-display text-xl font-bold">Fonctionnalités</h2>
           <Check label="Menu par table (QR / NFC) + appel serveur" checked={s.features.tableService} onChange={(v) => set({ features: { ...s.features, tableService: v } })} />
