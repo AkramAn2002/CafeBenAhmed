@@ -29,5 +29,7 @@ export const landing = {
     { src: "/photos/enseigne.jpg", title: "Mocktails maison", text: "Fruits frais, sans alcool, servis en grand verre.", span: "md:col-span-2", pos: "center 84%" },
   ],
   hours: { open: 7, close: 24, timeZone: "Africa/Casablanca" },
+  // Badge suspendu : affiche le produit coché « Spécialité du jour » jusqu'à l'heure indiquée.
+  promo: { label: "Menu du jour", until: 24 },
   instagram: "delices_makroum",
 } as const;

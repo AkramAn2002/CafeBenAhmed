@@ -5,6 +5,7 @@ import { ArrowRight, Clock, Camera, MapPin, MessageCircle, Phone, QrCode, Shoppi
 import { HeroCollage } from "@/components/landing/HeroCollage";
 import { Intro } from "@/components/landing/Intro";
 import { OpenStatus } from "@/components/landing/OpenStatus";
+import { PromoBadge } from "@/components/landing/PromoBadge";
 import { ThemeStyle } from "@/components/site/ThemeStyle";
 import { ProductImage } from "@/components/ui/ProductImage";
 import { TiltCard } from "@/components/ui/TiltCard";
@@ -22,7 +23,9 @@ export default function HomePage() {
 
 async function Landing() {
   await connection();
-  const [settings, featured] = await Promise.all([getSettings(), getProducts({ onlyFeatured: true })]);
+  const [settings, featured, all] = await Promise.all([getSettings(), getProducts({ onlyFeatured: true }), getProducts()]);
+  // Plat du jour = produit coché « Spécialité du jour » dans l'admin
+  const special = all.find((p) => p.isSpecial && p.available);
   const L = landing;
   const wa = settings.whatsapp ? whatsappLink(settings.whatsapp, `Bonjour ${settings.name}, je souhaite passer une commande.`) : null;
   const insta = settings.instagram || L.instagram;
@@ -32,6 +35,18 @@ async function Landing() {
     <>
       <ThemeStyle theme={settings.theme} />
       <Intro logo="/brand/logo-badge.svg" line={L.intro.line} from={L.intro.from} />
+      {special && (
+        <PromoBadge
+          label={L.promo.label}
+          name={special.name.fr}
+          description={special.description.fr}
+          image={special.image}
+          price={money(Math.min(...special.variants.map((v) => v.price)), settings.currency)}
+          until={L.promo.until}
+          timeZone={L.hours.timeZone}
+          href="/menu"
+        />
+      )}
 
       {/* ---------- En-tête ---------- */}
       <header className="sticky top-0 z-40 border-b border-line/60 bg-[color-mix(in_oklab,var(--bg)_82%,transparent)] backdrop-blur-md">
