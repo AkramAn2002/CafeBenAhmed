@@ -53,7 +53,7 @@ export function PromoBadge({ label, name, description, image, price, until, time
   };
 
   return (
-    <div ref={anchor} className="pointer-events-none fixed right-4 top-0 z-[45] w-[220px] sm:right-8 sm:w-[258px]" aria-live="polite">
+    <div ref={anchor} className="pointer-events-none fixed right-4 top-0 z-30 w-[220px] sm:right-8 sm:w-[258px]" aria-live="polite">
       <motion.div
         className="pointer-events-auto origin-top touch-none select-none"
         style={{ rotate: smooth }}
