@@ -11,6 +11,7 @@ export async function GET() {
     mongodbHost: uri.match(/@([^/?]+)/)?.[1] ?? null,
     databaseName: uri.match(/\.net\/([^?]*)/)?.[1] || "(aucune — ajouter /cafebenahmed après .mongodb.net)",
     AUTH_SECRET: (process.env.AUTH_SECRET?.length ?? 0) >= 16 ? "présente" : "absente ou trop courte",
+    OPENAI_API_KEY: process.env.OPENAI_API_KEY ? "présente" : "absente (photo IA désactivée)",
   };
   try {
     await connectDB();

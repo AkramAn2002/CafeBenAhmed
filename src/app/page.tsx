@@ -57,6 +57,7 @@ async function Landing() {
           </Link>
           <nav aria-label="Navigation principale" className="hidden items-center gap-8 text-sm font-medium md:flex">
             <a href="#creations" className="hover:text-accent">Nos créations</a>
+            <Link href="/gateau" className="text-accent hover:underline">Gâteau sur mesure</Link>
             <a href="#incontournables" className="hover:text-accent">La carte</a>
             <a href="#a-table" className="hover:text-accent">À table</a>
             <a href="#infos" className="hover:text-accent">Nous trouver</a>
@@ -139,6 +140,20 @@ async function Landing() {
                 </figcaption>
               </figure>
             ))}
+          </div>
+        </section>
+
+        {/* ---------- Gâteau sur mesure ---------- */}
+        <section id="sur-mesure" className="scroll-mt-24 px-5 pb-24 md:px-8">
+          <div className="mx-auto flex max-w-7xl flex-col items-start gap-6 overflow-hidden rounded-[2rem] bg-brand p-8 text-white md:flex-row md:items-center md:justify-between md:p-12">
+            <div className="max-w-xl">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-white/70">Nouveau · Gâteau sur mesure</p>
+              <h2 className="mt-3 font-display text-[clamp(2rem,4vw,3.2rem)] leading-tight">Composez votre gâteau, voyez-le en photo avant de commander.</h2>
+              <p className="mt-3 text-white/80">Forme, étages, glaçage, décoration, message : vous choisissez, l&apos;atelier le réalise à la main.</p>
+            </div>
+            <Link href="/gateau" className="group inline-flex shrink-0 items-center gap-2 rounded-2xl bg-[var(--bg)] px-7 py-4 font-semibold text-brand transition hover:-translate-y-0.5">
+              Créer mon gâteau <ArrowRight size={18} aria-hidden className="transition group-hover:translate-x-1" />
+            </Link>
           </div>
         </section>
 

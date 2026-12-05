@@ -9,6 +9,7 @@ const items = [
   ["/admin/products", "Produits"],
   ["/admin/categories", "Catégories"],
   ["/admin/orders", "Commandes"],
+  ["/admin/gateaux", "Gâteaux sur mesure"],
   ["/admin/tables", "Tables QR / NFC"],
   ["/admin/settings", "Paramètres"],
 ] as const;
